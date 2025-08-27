@@ -1,0 +1,27 @@
+plugins {
+    id 'java-library'
+}
+
+repositories {
+    mavenCentral()
+}
+ext{
+    webdrivermanagerVersion = '6.2.0'
+}
+
+dependencies {
+    testImplementation (
+            "com.codeborne:selenide:5.25.0",
+            "org.junit.jupiter:junit-jupiter-api:5.8.0",
+            "io.github.bonigarcia:webdrivermanager:${webdrivermanagerVersion}")
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.8.0"
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.withType(Test) {
+    systemProperties = System.properties as Map<String, ?>
+    outputs.upToDateWhen { false }
+}
